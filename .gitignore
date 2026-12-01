@@ -1,0 +1,14 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data-derived artifacts (inspection outputs, figures, tables)
+artifacts/
+
+# Raw data must stay outside version control.
+# Anchored to the repository root so that the code package src/data/ is tracked.
+/data/
+*.edf
+*.EDF
