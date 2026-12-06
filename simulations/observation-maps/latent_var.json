@@ -1,0 +1,8 @@
+{
+ "S2_multiplicative|0.0": 0.506896383323485,
+ "S2_multiplicative|0.1": 0.5643845566765482,
+ "S2_multiplicative|0.2": 0.6346953758451649,
+ "S3_jump_diffusion|0.025": 0.8532195978223339,
+ "S3_jump_diffusion|0.05": 0.8529590624001737,
+ "S3_jump_diffusion|0.1": 0.8518279533955696
+}
