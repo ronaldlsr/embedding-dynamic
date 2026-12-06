@@ -13,11 +13,21 @@ This folder rebuilds the front end of the pipeline in Liu et al. ([medRxiv 2026]
 ## Pipeline
 
 1. `channel_map.py`: maps labels to BAS (EEG + EOG), RESP, EKG and EMG. The SleepFM channel lists do not contain the Sleep-EDFx labels and most CAP labels, so the mapping is by rule. At most 10, 7, 2 and 4 channels per modality, as in the model config.
-2. `prepare.py`: SleepFM preprocessing. 4th-order Butterworth low-pass at 64 Hz above 128 Hz, linear interpolation to 128 Hz, z-score per channel over the cropped night, float16. Stages per 5-s token (S3 and S4 merged into N3).
+2. `prepare.py`: a small tolerant EDF reader (several CAP files fail strict checks on file size or digital range; truncated files are read up to their last full record), then SleepFM preprocessing. 4th-order Butterworth low-pass at 64 Hz above 128 Hz, linear interpolation to 128 Hz, z-score per channel over the cropped night, float16. Stages per 5-s token (S3 and S4 merged into N3).
 3. `embed.py`: SleepFM-Clinical base model, frozen. Each 5-s token goes through the tokenizer and channel pooling once; the 6-layer transformer then runs on every 60-token window at 5-s stride and keeps the centre token (index 30). This is the same as running the full model on each window (checked: maximum difference 0.002, float16 rounding). The non-overlapping 5-min readout (`chunk`) is also saved, for the clock-artefact check. A missing modality is zero in embedding space, as in Liu et al.
 4. `run_pipeline.py`: streams one record at a time from PhysioNet's open S3 mirror, saves `emb/<record>.npz` and deletes the raw EDF. Resumable.
 5. `reduce.py`: shared PCA over all centre embeddings, 16 PCs per record, clock-artefact R² and PC1 variance by stage.
 6. `metadata.py`: `subjects.csv` with age, sex, temazepam/placebo condition and CAP diagnosis group.
+7. `pilot_telemetry.py`: first look at the 44 telemetry nights (PCA on these nights only), written to `pilot_telemetry.csv` and `pilot_telemetry.json`.
+
+## First look: 44 telemetry nights
+
+- 16, 32 and 128 PCs explain 69%, 83% and 99% of the embedding variance (Liu et al.: 60.4%, 76.3%, 95.5%).
+- Clock artefact: token position within the 5-min chunk explains a median 13.4% of the variance of the 16 PCs with non-overlapping chunks and 0.6% with the sliding centre token.
+- PC1 variance by stage (median per night): W 14.7, N1 11.7, R 6.6, N2 6.1, N3 3.9.
+- Temazepam minus placebo, paired over 22 subjects: wake after sleep onset -6 min (16 of 22 lower, Wilcoxon p = 0.03); PC1 mean in N2 -1.6 (18 of 22 lower, p = 0.001) and in N3 -1.5 (17 of 21, p = 0.002); PC1 variance in sleep not different (p = 0.54).
+
+PC1 is not yet the NIS+ order parameter, so these numbers only check that the embeddings carry stage and drug structure.
 
 ```bash
 bash setup.sh && export SLEEPFM_DIR=/tmp/sleepfm-clinical/sleepfm

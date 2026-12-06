@@ -6,8 +6,8 @@ linear interpolation to 128 Hz, z-score per channel over the cropped record,
 storage as float16. Stages are expanded to one label per 5-s token.
 """
 import datetime as dt
+import os
 import numpy as np
-import pyedflib
 from scipy.signal import butter, filtfilt
 
 from channel_map import MODALITIES, select_channels
@@ -43,7 +43,8 @@ def epochs_cap(txt_path, edf_start):
         lines = f.read().splitlines()
     head = next(i for i, l in enumerate(lines) if l.startswith("Sleep Stage"))
     cols = lines[head].split("\t")
-    it, ie, idu = cols.index("Time [hh:mm:ss]"), cols.index("Event"), cols.index("Duration [s]")
+    find = lambda key: next(i for i, c in enumerate(cols) if c.replace(" ", "").startswith(key))
+    it, ie, idu = find("Time"), find("Event"), find("Duration")  # header spacing varies across files
     for l in lines[head + 1:]:
         p = l.split("\t")
         if len(p) <= max(it, ie, idu) or not p[it].strip():
@@ -82,20 +83,54 @@ def resample(x, fs_in):
     return y.astype(np.float16)
 
 
+class EDF:
+    """Minimal tolerant EDF reader (several CAP files fail strict checks on file size or digital range)."""
+
+    def __init__(self, path):
+        with open(path, "rb") as f:
+            h = f.read(256)
+            ns = int(h[252:256])
+            hs = f.read(256 * ns)
+        field = lambda off, w: [hs[off * ns + w * i: off * ns + w * (i + 1)].decode("latin1").strip() for i in range(ns)]
+        self.labels = field(0, 16)
+        pmin = np.array(field(104, 8), float); pmax = np.array(field(112, 8), float)
+        dmin = np.array(field(120, 8), float); dmax = np.array(field(128, 8), float)
+        self.nsamp = np.array([int(x) for x in field(216, 8)])
+        self.rec_dur = float(h[244:252])
+        dd, tt = h[168:176].decode(), h[176:184].decode()
+        yy = int(dd[6:8])
+        self.start = dt.datetime(1900 + yy if yy >= 85 else 2000 + yy, int(dd[3:5]), int(dd[0:2]),
+                                 int(tt[0:2]), int(tt[3:5]), int(tt[6:8]))
+        self.rates = self.nsamp / self.rec_dur
+        rec_bytes = 2 * self.nsamp.sum()
+        n_rec = (os.path.getsize(path) - 256 * (ns + 1)) // rec_bytes
+        self.raw = np.memmap(path, np.int16, "r", 256 * (ns + 1), (n_rec, self.nsamp.sum()))
+        self.offs = np.concatenate([[0], np.cumsum(self.nsamp)])
+        rng = np.where(dmax > dmin, dmax - dmin, 1.0)
+        self.gain = (pmax - pmin) / rng
+        self.off = pmin - dmin * self.gain
+        self.duration = n_rec * self.rec_dur
+
+    def read(self, i, t0, t1):
+        """Physical signal of channel i between t0 and t1 seconds."""
+        fs = self.rates[i]
+        x = np.asarray(self.raw[:, self.offs[i]:self.offs[i + 1]]).reshape(-1)
+        a, b = int(round(t0 * fs)), int(round(t1 * fs))
+        return x[a:b].astype(np.float64) * self.gain[i] + self.off[i]
+
+
 def load_record(edf_path, dataset, hyp_path):
     """Return dict with per-modality arrays (C, n_tokens*640), stages per token, labels used."""
-    e = pyedflib.EdfReader(edf_path)
-    labels = [e.getLabel(i) for i in range(e.signals_in_file)]
-    rates = [e.getSampleFrequency(i) for i in range(e.signals_in_file)]
-    start = e.getStartdatetime()
+    e = EDF(edf_path)
+    labels, rates, start = e.labels, list(e.rates), e.start
     aph = []
     if dataset == "cap":
         st, t0, aph = epochs_cap(hyp_path, start)
-        e0, e1 = 0, len(st)
+        e0, e1 = max(0, int(np.ceil(-t0 / EPOCH_S))), len(st)  # scoring may start before the EDF
     else:
         st, t0 = epochs_edfx(hyp_path)
         e0, e1 = crop_edfx_cassette(st) if dataset == "edfx_sc" else (0, len(st))
-    rec_end = e.file_duration
+    rec_end = e.duration
     e1 = min(e1, int((rec_end - t0) // EPOCH_S))
     tA, tB = t0 + e0 * EPOCH_S, t0 + e1 * EPOCH_S
     n_tok = int((tB - tA) // TOKEN_S)
@@ -104,15 +139,13 @@ def load_record(edf_path, dataset, hyp_path):
     for m in MODALITIES:
         rows = []
         for i in sel[m]:
-            fs = rates[i]
-            x = e.readSignal(i, start=int(round(tA * fs)), n=int(round((tB - tA) * fs)))
-            y = resample(x, fs)[: n_tok * TOKEN_S * FS]
+            y = resample(e.read(i, tA, tB), rates[i])[: n_tok * TOKEN_S * FS]
             if len(y) < n_tok * TOKEN_S * FS:
                 y = np.pad(y, (0, n_tok * TOKEN_S * FS - len(y)))
             rows.append(y)
         sig[m] = np.stack(rows) if rows else None
         used[m] = [f"{labels[i]}@{rates[i]:g}Hz" for i in sel[m]]
-    e.close()
+    del e
     tok_stage = np.repeat(st[e0:e1], EPOCH_S // TOKEN_S)[:n_tok]
     tok_aph = np.zeros(n_tok, np.int8)
     for s, d, ev in aph:
