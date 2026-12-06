@@ -118,7 +118,7 @@ a = ax[0]
 for k, mk, dx in [(N0, "s", -.2), (S1, "o", 0), (S2, "D", .2)]:
     a.plot(X+dx, med(k, "flag_rate"), mk, color=SC[k], ms=5, label=f"{SN[k]} (no jumps)")
 a.axhline(.0027/DT, color=NAVY, ls=":", lw=1.2, label="Gaussian tail at one token step")
-a.set(yscale="log", ylabel="Flags per time unit (median)", title="A  |whitened residual| > 3 on jump-free systems"); xt(a); a.legend(fontsize=8.5)
+a.set(yscale="log", ylabel="Flags per time unit (median)", title="A  |whitened residual| > 3 on jump-free systems"); xt(a); a.legend(fontsize=8, loc="upper left")
 a = ax[1]
 a.plot(X, med(S3, "hit_rate"), "o", color=RUST, label="Fraction of true jumps flagged (left)")
 a.set(ylabel="Hit rate", ylim=(-.03, 1), title="B  S3: jump detection through each map"); xt(a)

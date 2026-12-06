@@ -26,7 +26,7 @@ a = ax[1, 0]; a.axhline(.25, ls=":", color="k", label="Truth 0.25")
 for k, v in tcm.items(): a.plot(xt, med(tc, ("map", v), "barrier"), "-o", ms=4, color=col[k], label=k)
 for m in sorted(ae.model.unique()): a.plot(xt, med(ae, ("model", m), "barrier"), "-", color="#c0392b", lw=.8, alpha=.7)
 a.plot(xt, med(pc, ("model", "PC1"), "barrier"), "-s", ms=4, color="#555", label="PC1, tanh lift")
-a.set(xticks=xt, xlabel="True barrier / D", ylabel="Fitted barrier (raw)", yscale="log", title="C  Raw barrier; the truth is flat"); a.legend(fontsize=7.5, ncol=2, loc="lower left")
+a.set(xticks=xt, xlabel="True barrier / D", ylabel="Fitted barrier (raw)", yscale="log", title="C  Raw barrier; the truth is flat", ylim=(3e-4, 10)); a.legend(fontsize=7.5, ncol=2, loc="lower left")
 a = ax[1, 1]; sub = ec[ec.lift == "PNUI2"]; names = ["PC1"]+[f"AE{k}" for k in range(5)]; c3 = {0.25: "#1b344a", 0.125: "#d9993b", 0.0833: "#3b8f8f"}
 for D in Ds:
     a.plot(range(len(names)), [sub[(sub.model == m) & (sub.D == D)].t2.median() for m in names], "o", color=c3[D], label=f"D = {D}  (exact {sub[sub.D == D].t2_exact.iloc[0]:.1f})")
