@@ -12,7 +12,7 @@ Python 3.14, numpy 2.5, scipy 1.18, pandas 3.1, matplotlib 3.11. The encoder che
 | Level-1-combined-summary.csv | Medians from steps 0, 0b and 0c | |
 | build_note.py, Research-update-note.pdf | Note builder and the note (steps 0 to 0c) | |
 
-The trend check and the encoder check are not yet in the note.
+The trend and encoder checks are Part 3 and Figure 9 of the note; make_trend_fig.py draws Figure 9.
 
 ## Encoder check, S1 with true noise D = 0.0833, 0.125, 0.25 (barrier/D = 3, 2, 1; exact slowest timescale 49.7, 17.6, 5.3)
 
