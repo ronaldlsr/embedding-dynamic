@@ -8,6 +8,8 @@ cohorts onto that ruler. TRAIN selects the cohort; all records found in $RD_OUT/
 are projected and fitted. Outputs go to stage2_<TRAIN>_<NORM>/ next to this file.
 NORM=global (default) divides all PCs by the PC1 SD; NORM=pc z-scores each PC, which
 makes the 1-D NIS+ coordinate unstable across seeds (see nis_identifiability.py).
+CENTER=night subtracts each record's mean embedding first, removing the per-recording
+offset that otherwise dominates PC1 and psi.
 """
 import json
 import os
@@ -25,8 +27,8 @@ torch.set_num_threads(int(os.environ.get("THREADS", "1")))
 OUT = os.environ.get("RD_OUT", "/tmp/rd")
 TRAIN = os.environ.get("TRAIN", "st")
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, f"stage2_{TRAIN}_{os.environ.get('NORM', 'global')}_v2")
-os.makedirs(RES, exist_ok=True)
+RES = os.path.join(HERE, f"stage2_{TRAIN}_{os.environ.get('NORM', 'global')}_v3" + ("_nightcentred" if os.environ.get("CENTER") == "night" else ""))
+os.makedirs(os.path.join(RES, "psi"), exist_ok=True)
 N_PAIRS = int(os.environ.get("N_PAIRS", "50000"))
 SEEDS = int(os.environ.get("SEEDS", "3"))
 NORM = os.environ.get("NORM", "global")  # global: one common scale (keeps PCA ratios); pc: z-score each PC
@@ -40,7 +42,20 @@ def log(s):
 
 meta = pd.read_csv(os.path.join(HERE, "subjects.csv")).set_index("record")
 recs = sorted(r for r in meta.index if os.path.exists(f"{OUT}/emb/{r}.npz"))
-D = {r: np.load(f"{OUT}/emb/{r}.npz") for r in recs}
+CENTER = os.environ.get("CENTER", "none")  # night: subtract each record's mean embedding
+
+
+def _load(r):
+    d = dict(np.load(f"{OUT}/emb/{r}.npz"))
+    if CENTER == "night":
+        for k in ("centre", "chunk"):
+            x = d[k].astype(np.float32)
+            x -= np.nanmean(x[np.isfinite(x).all(1)], 0)
+            d[k] = x
+    return d
+
+
+D = {r: _load(r) for r in recs}
 prefix = {"st": "edfx_st", "cap": "cap", "sc": "edfx_sc"}
 train_recs = recs if TRAIN == "all" else [r for r in recs if meta.loc[r, "dataset"] == prefix[TRAIN]]
 log(f"{len(recs)} records, {len(train_recs)} in training cohort '{TRAIN}'")
@@ -117,7 +132,11 @@ qmean_raw = scan.groupby("q").delta_eff_raw.mean()
 q_star = int(qmean.idxmax())
 log(f"q* = {q_star}; mean delta_eff by q: {qmean.round(4).to_dict()}")
 
-# 4. psi from the q=1 encoders; orient so wake is positive; cross-seed agreement
+# 4. psi from the q=1 encoders; extra seeds, orient so wake is positive, take the medoid seed
+Q1_SEEDS = int(os.environ.get("Q1_SEEDS", "5"))
+for s in range(SEEDS, Q1_SEEDS):
+    models[s], _ = nis.train(x0, x1, 1, seed=s)
+    log(f"extra q=1 seed {s} trained")
 wake = np.concatenate([P[r][D[r]["stage"] == 0] for r in train_recs])
 wake = wake[np.isfinite(wake).all(1)]
 sign = {}
@@ -128,9 +147,15 @@ psis = [sign[s] * nis.encode(m, allz)[:, 0] for s, m in models.items()]
 Rs = np.corrcoef(psis)
 seed_rs = Rs[np.triu_indices(len(psis), 1)].round(3).tolist()
 seed_r = float(np.mean(seed_rs)) if seed_rs else np.nan
-pc1_r = float(np.corrcoef(psis[0], allz[:, 0])[0, 1])
+# medoid: the seed whose psi agrees best (mean |r|) with the other seeds
+A = np.abs(Rs) - np.eye(len(psis))
+keys = list(models)
+BEST = keys[int(np.argmax(A.sum(1)))]
+n_agree = int((A[keys.index(BEST)] > 0.8).sum()) + 1
+pc1_r = float(np.corrcoef(psis[keys.index(BEST)], allz[:, 0])[0, 1])
+log(f"medoid seed {BEST}; {n_agree}/{len(keys)} seeds with |r| > 0.8 to it")
 log(f"psi cross-seed r = {seed_rs}; corr(psi, PC1) = {pc1_r:.3f}")
-torch.save(models[0].state_dict(), os.path.join(RES, "nis_q1_seed0.pt"))
+torch.save(models[BEST].state_dict(), os.path.join(RES, f"nis_q1_seed{BEST}.pt"))
 np.savez(os.path.join(RES, "ruler.npz"), mu=mu, C=C, zm=zm, zs=zs, var16=var16)
 
 
@@ -142,7 +167,7 @@ def readout(r, kind):
         sgn = 1.0 if np.nanmean(np.concatenate([P[x][D[x]["stage"] == 0, 0] for x in train_recs])) > 0 else -1.0
         out[ok] = sgn * z[ok, 0]
     else:
-        out[ok] = sign[0] * nis.encode(models[0], z[ok])[:, 0]
+        out[ok] = sign[BEST] * nis.encode(models[BEST], z[ok])[:, 0]
     return out
 
 
@@ -166,6 +191,8 @@ for r in recs:
             "condition": meta.loc[r, "condition"], "group": meta.loc[r, "group"],
             "hours": len(st) * 5 / 3600, "NAW": km_real.naw(st)}
     sig = {k: readout_std(r, k) for k in ("psi", "pc1", "psi_chunk")}
+    np.savez_compressed(os.path.join(RES, "psi", f"{r}.npz"), stage=st, aphase=D[r]["aphase"],
+                        **{k: v.astype(np.float32) for k, v in sig.items()})
     for kind, lags in (("psi", LAGS), ("pc1", [1]), ("psi_chunk", [1])):
         for lag in lags:
             f = km_real.fit_night(sig[kind], dt=5.0, lag=lag)
@@ -209,8 +236,8 @@ summary = {"train": TRAIN, "n_records": len(recs), "n_train_records": len(train_
            "delta_eff_sdnorm_by_q": {int(k): round(float(v), 4) for k, v in qmean_sd.items()},
            "delta_eff_raw_by_q": {int(k): round(float(v), 4) for k, v in qmean_raw.items()},
            "range_frac_by_q": {int(k): round(float(v), 3) for k, v in scan.groupby("q").range_frac.mean().items()},
-           "psi_seed_rs": seed_rs, "pooled_readout_mean_sd": {k: [round(a, 4), round(b, 4)] for k, (a, b) in POOL.items()},
-           "norm": NORM, "psi_seed_r": round(seed_r, 3), "psi_pc1_r": round(pc1_r, 3),
+           "psi_seed_rs": seed_rs, "psi_medoid_seed": int(BEST), "psi_seeds_agree": f"{n_agree}/{len(keys)}", "pooled_readout_mean_sd": {k: [round(a, 4), round(b, 4)] for k, (a, b) in POOL.items()},
+           "norm": NORM, "center": CENTER, "psi_seed_r": round(seed_r, 3), "psi_pc1_r": round(pc1_r, 3),
            "spearman_dpi_dNAW": round(float(rho_pi_naw), 3),
            "closure_R2_median": {k: round(float(gg.closure_R2.median()), 3)
                                  for k, gg in fits[fits.lag == 1].groupby("readout")}}

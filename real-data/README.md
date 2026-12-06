@@ -21,10 +21,14 @@ This folder rebuilds the front end of the pipeline in Liu et al. ([medRxiv 2026]
 7. `pilot_telemetry.py`: first look at the 44 telemetry nights (PCA on these nights only), written to `pilot_telemetry.csv` and `pilot_telemetry.json`.
 8. `nis.py`: NIS+ training and EI on the 16-PC state, using the `nisplus` package (`pip install nisplus`). KDE weights use a 4,000-point reference subsample.
 9. `km_real.py`: per-night Kramers-Moyal fits with Liu et al.'s bins and thresholds, plus jumps, potentials, density closure and NAW.
-10. `run_stage2.py`: PCA16, NIS+ q-scan, 1-D psi, KM on psi, PC1 and chunk psi at lags 1, 2, 4 and 6, and temazepam-placebo tests. `TRAIN` selects the ruler cohort (st, cap, sc, all) and `NORM` the PC scaling (global or pc).
+10. `run_stage2.py`: PCA16, NIS+ q-scan, 1-D psi, KM on psi, PC1 and chunk psi at lags 1, 2, 4 and 6, and temazepam-placebo tests. `TRAIN` selects the ruler cohort (st, cap, sc, all) and `NORM` the PC scaling (global or pc). `CENTER=night` subtracts each night's mean embedding before PCA (night-centred ruler).
 11. `nis_identifiability.py`: cross-seed stability of the q = 1 coordinate under the two scalings.
 
-Stage 2 pilot results are in `STAGE2_PILOT.md`.
+12. `research_stage2.py <run_dir>`: temazepam tests by ruler, CAP diagnosis groups, jump enrichment at stage changes and A-phases, and between/within-night variance, written to `<run_dir>/research/`.
+13. `seed_audit.py <run_dir>`: 8-seed agreement check of the q = 1 coordinate.
+14. `make_figures_realdata.py` and `build_note_realdata.py`: figures in `figures/` and `Real-data-research-note.pdf`.
+
+Stage 2 pilot results are in `STAGE2_PILOT.md`. The research run on the 111 nights available (CAP ruler, uncentred and night-centred) is written up in `Real-data-research-note.pdf`.
 
 ## First look: 44 telemetry nights
 
