@@ -1,0 +1,124 @@
+{
+  "dt": 0.02,
+  "substeps": 20,
+  "seeds": [
+    5100,
+    5101,
+    5102,
+    5103,
+    5104,
+    5105,
+    5106,
+    5107,
+    5108,
+    5109,
+    5110,
+    5111,
+    5112,
+    5113,
+    5114,
+    5115,
+    5116,
+    5117,
+    5118,
+    5119,
+    5120,
+    5121,
+    5122,
+    5123,
+    5124,
+    5125,
+    5126,
+    5127,
+    5128,
+    5129,
+    5130,
+    5131
+  ],
+  "intervals": [
+    2500,
+    12500,
+    50000
+  ],
+  "lag_steps": [
+    1,
+    5,
+    25,
+    50
+  ],
+  "n_bins": 21,
+  "min_pairs": 50,
+  "jump_threshold_z": 3.0,
+  "systems": {
+    "S1_double_well": {
+      "a": 1.0,
+      "b": 1.0,
+      "d0": 0.125,
+      "d1": 0.0,
+      "d2": 0.0,
+      "lam": 0.0,
+      "s": 0.0
+    },
+    "S2_multiplicative": {
+      "a": -1.0,
+      "b": 0.0,
+      "d0": 0.5,
+      "d1": -0.1,
+      "d2": 0.1,
+      "lam": 0.0,
+      "s": 0.0
+    },
+    "S3_jump_diffusion": {
+      "a": 1.0,
+      "b": 1.0,
+      "d0": 0.125,
+      "d1": 0.0,
+      "d2": 0.0,
+      "lam": 0.05,
+      "s": 0.8
+    }
+  },
+  "convention": "Ito",
+  "integrator": "Euler-Maruyama, burn-in 20 time units",
+  "rng": "PCG64 per seed",
+  "checks": {
+    "S1_double_well": {
+      "var_sim": 0.8496789988522773,
+      "var_continuous_theory": 0.8521341441784129,
+      "switches_per_path": 31.375,
+      "mean_residence": 30.85718106995885,
+      "mfpt_exact": 31.682832769813658,
+      "kramers_asymptotic": 32.828711271034,
+      "step_check_rms_path_diff": 0.00042616258880659674,
+      "step_check_path_sd": 0.8573817078328282,
+      "step_check_var_fine": 0.7351033929263372,
+      "step_check_var_coarse": 0.7350422714015734
+    },
+    "S2_multiplicative": {
+      "var_sim": 0.558554713985532,
+      "var_continuous_theory": 0.5521199068609883,
+      "step_check_rms_path_diff": 0.0019334947482766555,
+      "step_check_path_sd": 0.8261194141197087,
+      "step_check_var_fine": 0.6824732863854908,
+      "step_check_var_coarse": 0.682185054409357
+    },
+    "S3_jump_diffusion": {
+      "var_sim": 0.8493993618309652,
+      "var_continuous_theory": 0.8521341441784129,
+      "jumps_per_time": 0.04978125,
+      "lam_true": 0.05,
+      "step_check_rms_path_diff": 0.00042616258880659674,
+      "step_check_path_sd": 0.8573817078328282,
+      "step_check_var_fine": 0.7351033929263372,
+      "step_check_var_coarse": 0.7350422714015734,
+      "pooled_lam_km": 0.07938209787385778,
+      "pooled_s_km": 0.6927705945878484,
+      "s_true": 0.8
+    }
+  },
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2"
+}

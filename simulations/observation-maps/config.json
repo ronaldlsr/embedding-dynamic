@@ -1,0 +1,119 @@
+{
+  "token": 0.02,
+  "seeds": [
+    5100,
+    5101,
+    5102,
+    5103,
+    5104,
+    5105,
+    5106,
+    5107,
+    5108,
+    5109,
+    5110,
+    5111,
+    5112,
+    5113,
+    5114,
+    5115,
+    5116,
+    5117,
+    5118,
+    5119,
+    5120,
+    5121,
+    5122,
+    5123,
+    5124,
+    5125,
+    5126,
+    5127,
+    5128,
+    5129,
+    5130,
+    5131
+  ],
+  "intervals": 50000,
+  "msm_lags_tokens": [
+    6,
+    30,
+    60,
+    120,
+    300
+  ],
+  "msm_states": 20,
+  "maps": {
+    "ID": "Identity (step 0b)",
+    "B1": "Mean within one token",
+    "B6": "6-token block mean",
+    "W6": "6-token moving mean, stride 1",
+    "W20": "20-token moving mean, stride 1",
+    "W60": "60-token moving mean, stride 1",
+    "G05": "Gaussian noise, SD 0.05",
+    "G20": "Gaussian noise, SD 0.2",
+    "T05": "Student-t(3) noise, SD 0.05",
+    "TANH1": "tanh(x)",
+    "TANH2": "tanh(2x)",
+    "SINH": "sinh(x)",
+    "PLIN": "64-d linear lift, PC1",
+    "PNL": "64-d tanh lift, PC1",
+    "PNUI03": "tanh lift + weak nuisance, PC1",
+    "PNUI2": "tanh lift + strong nuisance, PC1"
+  },
+  "noise": {
+    "G05": [
+      "g",
+      0.05
+    ],
+    "G20": [
+      "g",
+      0.2
+    ],
+    "T05": [
+      "t",
+      0.05
+    ]
+  },
+  "lifts": {
+    "PLIN": {
+      "kind": "lin",
+      "sigma": 0.5,
+      "kappa": 0.0
+    },
+    "PNL": {
+      "kind": "nl",
+      "sigma": 0.1,
+      "kappa": 0.0
+    },
+    "PNUI03": {
+      "kind": "nl",
+      "sigma": 0.1,
+      "kappa": 0.3
+    },
+    "PNUI2": {
+      "kind": "nl",
+      "sigma": 0.1,
+      "kappa": 2.0
+    }
+  },
+  "lift_seed": 7000,
+  "channels": 64,
+  "nuisance_rate": 10.0,
+  "noise_rng": "PCG64(seed + 10000)",
+  "lift_noise_rng": "PCG64(seed + 20000)",
+  "checks": {
+    "max_abs_diff_vs_step0b_paths": {
+      "S1_double_well": 0.0,
+      "S3_jump_diffusion": 0.0,
+      "S2_multiplicative": 0.0
+    },
+    "exact_t2": {
+      "S1_double_well": 17.6004838873474,
+      "S2_multiplicative": 0.9996148097545485,
+      "N0_OU_constant_noise": 0.9999999999519018
+    }
+  },
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+}
