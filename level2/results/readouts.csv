@@ -1,0 +1,15 @@
+name,definition,fitted_on,uses_x,sign_applied
+x,hidden state (truth),none,True,1.0
+oracle,ridge of the full 512-d embedding on x (penalty by leave-one-record-out),synthetic train,True,1.0
+oracle_bas,ridge of the BAS block (dims 0-127) on x,synthetic train,True,1.0
+oracle_emg,ridge of the EMG block (dims 384-511) on x,synthetic train,True,1.0
+pc1_syn,PC1 of PCA16 on the training records' embeddings,synthetic train,False,1.0
+pc1_syn_rc,PC1 of PCA16 after removing each record's mean embedding,synthetic train,False,1.0
+psi_syn,NIS+ q=1 medoid of 5 seeds on synthetic PCA16 (run_stage2 settings),synthetic train,False,1.0
+psi_syn_rc,"as psi_syn, record-centred embeddings",synthetic train,False,-1.0
+psi_real,"frozen stage2_cap_global_v3 PCA16 + NIS+ seed 1, CAP pooling",real CAP,False,1.0
+pc1_real,"PC1 of the frozen stage2_cap_global_v3 PCA16, CAP pooling",real CAP,False,-1.0
+psi_real_nc,"frozen stage2_cap_global_v3_nightcentred PCA16 + NIS+ seed 2, record mean removed",real CAP,False,-1.0
+pc1_real_nc,"PC1 of the frozen night-centred PCA16, record mean removed",real CAP,False,1.0
+diag_pcbest_real,diagnostic: real uncentred PC with largest training |r| with x,real CAP,True,1.0
+diag_pcbest_real_nc,diagnostic: real night-centred PC with largest training |r| with x,real CAP,True,1.0
