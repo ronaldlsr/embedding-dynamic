@@ -25,10 +25,10 @@ torch.set_num_threads(int(os.environ.get("THREADS", "1")))
 OUT = os.environ.get("RD_OUT", "/tmp/rd")
 TRAIN = os.environ.get("TRAIN", "st")
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, f"stage2_{TRAIN}_{os.environ.get('NORM', 'global')}")
+RES = os.path.join(HERE, f"stage2_{TRAIN}_{os.environ.get('NORM', 'global')}_v2")
 os.makedirs(RES, exist_ok=True)
 N_PAIRS = int(os.environ.get("N_PAIRS", "50000"))
-SEEDS = int(os.environ.get("SEEDS", "2"))
+SEEDS = int(os.environ.get("SEEDS", "3"))
 NORM = os.environ.get("NORM", "global")  # global: one common scale (keeps PCA ratios); pc: z-score each PC
 LAGS = [1, 2, 4, 6]
 T0 = time.time()
@@ -98,15 +98,22 @@ for q in nis.QS:
     for s in range(SEEDS):
         m, _ = nis.train(x0, x1, q, seed=s)
         e, info = nis.dei(m, v0, v1, None, seed=s)
-        scan.append({"q": q, "seed": s, "eff": e, "term1": info["term1"], "term2": info["term2"]})
-        log(f"q={q} seed={s} eff={e:.4f} (noise {info['term1']:.3f}, jacobian {info['term2']:.3f})")
+        en, ni = nis.dei_normalized(m, v0, v1, seed=s)
+        scan.append({"q": q, "seed": s, "eff_raw": e, "term1_raw": info["term1"], "term2_raw": info["term2"],
+                     "eff": en, "term1": ni["term1"], "term2": ni["term2"], "eff_sd": ni["eff_sd"],
+                     "range_frac": ni["range_frac"], "range_frac_min": ni["range_frac_min"]})
+        log(f"q={q} seed={s} eff_norm={en:.4f} (noise {ni['term1']:.3f}, jac {ni['term2']:.3f}) "
+            f"eff_sd={ni['eff_sd']:.4f} raw={e:.4f} range_frac={ni['range_frac']:.3f}")
         if q == 1:
             models[s] = m
 scan = pd.DataFrame(scan)
-ref = scan[scan.q == 16].eff.mean()
-scan["delta_eff"] = scan.eff - ref
+for col in ["eff", "eff_sd", "eff_raw"]:
+    scan["delta_" + col] = scan[col] - scan[scan.q == 16][col].mean()
 scan.to_csv(os.path.join(RES, "nis_qscan.csv"), index=False)
 qmean = scan.groupby("q").delta_eff.mean()
+qsd = scan.groupby("q").delta_eff.std()
+qmean_sd = scan.groupby("q").delta_eff_sd.mean()
+qmean_raw = scan.groupby("q").delta_eff_raw.mean()
 q_star = int(qmean.idxmax())
 log(f"q* = {q_star}; mean delta_eff by q: {qmean.round(4).to_dict()}")
 
@@ -118,9 +125,11 @@ for s, m in models.items():
     sign[s] = 1.0 if nis.encode(m, wake).mean() > 0 else -1.0
 allz = np.concatenate([P[r][np.isfinite(P[r]).all(1)] for r in val_recs])
 psis = [sign[s] * nis.encode(m, allz)[:, 0] for s, m in models.items()]
-seed_r = float(np.corrcoef(psis)[0, 1]) if len(psis) > 1 else np.nan
+Rs = np.corrcoef(psis)
+seed_rs = Rs[np.triu_indices(len(psis), 1)].round(3).tolist()
+seed_r = float(np.mean(seed_rs)) if seed_rs else np.nan
 pc1_r = float(np.corrcoef(psis[0], allz[:, 0])[0, 1])
-log(f"psi cross-seed r = {seed_r:.3f}; corr(psi, PC1) = {pc1_r:.3f}")
+log(f"psi cross-seed r = {seed_rs}; corr(psi, PC1) = {pc1_r:.3f}")
 torch.save(models[0].state_dict(), os.path.join(RES, "nis_q1_seed0.pt"))
 np.savez(os.path.join(RES, "ruler.npz"), mu=mu, C=C, zm=zm, zs=zs, var16=var16)
 
@@ -137,6 +146,18 @@ def readout(r, kind):
     return out
 
 
+# pooled standardisation over the training cohort, so psi and PC1 share one fixed scale
+_raw = {k: np.concatenate([readout(r, k) for r in train_recs]) for k in ("psi", "pc1", "psi_chunk")}
+POOL = {k: (np.nanmean(v), np.nanstd(v)) for k, v in _raw.items()}
+del _raw
+log(f"pooled readout mean/SD: { {k: (round(a, 3), round(b, 3)) for k, (a, b) in POOL.items()} }")
+
+
+def readout_std(r, kind):
+    a, b = POOL[kind]
+    return (readout(r, kind) - a) / b
+
+
 # 5. per-night fits
 rows = []
 for r in recs:
@@ -144,7 +165,7 @@ for r in recs:
     base = {"record": r, "dataset": meta.loc[r, "dataset"], "subject": meta.loc[r, "subject"],
             "condition": meta.loc[r, "condition"], "group": meta.loc[r, "group"],
             "hours": len(st) * 5 / 3600, "NAW": km_real.naw(st)}
-    sig = {k: readout(r, k) for k in ("psi", "pc1", "psi_chunk")}
+    sig = {k: readout_std(r, k) for k in ("psi", "pc1", "psi_chunk")}
     for kind, lags in (("psi", LAGS), ("pc1", [1]), ("psi_chunk", [1])):
         for lag in lags:
             f = km_real.fit_night(sig[kind], dt=5.0, lag=lag)
@@ -183,7 +204,12 @@ rho_pi_naw = stats.spearmanr(pp["pi_mix"].temazepam - pp["pi_mix"].placebo,
 
 summary = {"train": TRAIN, "n_records": len(recs), "n_train_records": len(train_recs),
            "pca16_var": round(var16, 3), "q_star": q_star,
-           "delta_eff_by_q": {int(k): round(float(v), 4) for k, v in qmean.items()},
+           "delta_eff_norm_by_q": {int(k): round(float(v), 4) for k, v in qmean.items()},
+           "delta_eff_norm_sd_by_q": {int(k): round(float(v), 4) for k, v in qsd.items()},
+           "delta_eff_sdnorm_by_q": {int(k): round(float(v), 4) for k, v in qmean_sd.items()},
+           "delta_eff_raw_by_q": {int(k): round(float(v), 4) for k, v in qmean_raw.items()},
+           "range_frac_by_q": {int(k): round(float(v), 3) for k, v in scan.groupby("q").range_frac.mean().items()},
+           "psi_seed_rs": seed_rs, "pooled_readout_mean_sd": {k: [round(a, 4), round(b, 4)] for k, (a, b) in POOL.items()},
            "norm": NORM, "psi_seed_r": round(seed_r, 3), "psi_pc1_r": round(pc1_r, 3),
            "spearman_dpi_dNAW": round(float(rho_pi_naw), 3),
            "closure_R2_median": {k: round(float(gg.closure_R2.median()), 3)

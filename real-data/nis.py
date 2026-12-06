@@ -84,3 +84,44 @@ def dei(model, x_t, x_tp1, w, n_eval=20000, n_jac=300, seed=0):
     ww = kde_weights(h0, ref)
     val, info = estimate_dei(model, h0, h1, hp, ww, num_jacobian_samples=n_jac)
     return val, {k: (v.tolist() if hasattr(v, "tolist") else v) for k, v in info.items()}
+
+
+def dei_normalized(model, x_t, x_tp1, n_eval=20000, n_jac=500, seed=0, pct=(1, 99)):
+    """Scale-free dimension-averaged EI.
+
+    Each latent h_i is mapped to u_i = 2 (h_i - c_i) / r_i, where r_i is the 1-99 % range of
+    h_i on the data, so the occupied region becomes [-1, 1]^q whatever part of the tanh box
+    the encoder uses. The noise term uses sigma_i * 2 / r_i; the Jacobian determinant is
+    unchanged by this per-axis rescaling, and is averaged over the occupied box rather than
+    over the full [-1, 1]^q. Weights are the same KDE inverse-density weights, computed in u.
+    Returns (eff_norm, info) with the fraction of the tanh range each latent uses.
+    """
+    rng = np.random.default_rng(seed)
+    i = rng.choice(len(x_t), min(n_eval, len(x_t)), replace=False)
+    model.eval()
+    with torch.no_grad():
+        h0 = model.encode(torch.from_numpy(x_t[i]))
+        h1 = model.encode(torch.from_numpy(x_tp1[i]))
+        hp = model.latent_forward(h0)
+    lo = torch.quantile(h0, pct[0] / 100, dim=0)
+    hi = torch.quantile(h0, pct[1] / 100, dim=0)
+    r = torch.clamp(hi - lo, min=1e-6)
+    c = 0.5 * (hi + lo)
+    u0 = 2 * (h0 - c) / r
+    q = h0.shape[1]
+    ref = u0[torch.from_numpy(rng.choice(len(u0), min(4000, len(u0)), replace=False))]
+    w = kde_weights(u0, ref, bandwidth=0.05 * 2 ** 0, max_weight=10.0).unsqueeze(1)
+    err = torch.abs(hp - h1) * 2 / r
+    sigma = torch.clamp((w * err).sum(0) / w.sum(), min=1e-8)
+    term1 = -0.5 * (1 + math.log(2 * math.pi) + (2 * torch.log(sigma)).mean().item())
+    hs = lo + (hi - lo) * torch.rand(n_jac, q)
+    jac = torch.func.vmap(torch.func.jacrev(lambda z: model.latent_forward(z.unsqueeze(0))[0]))(hs)
+    logdet = torch.linalg.slogdet(jac)[1]
+    term2 = math.log(2.0) + logdet.mean().item() / q
+    # unweighted SD-normalised noise term as a second scale-free check
+    sd = torch.clamp(h0.std(0), min=1e-8)
+    sig_sd = torch.clamp((torch.abs(hp - h1) / sd).mean(0), min=1e-8)
+    term1_sd = -0.5 * (1 + math.log(2 * math.pi) + (2 * torch.log(sig_sd)).mean().item())
+    return term1 + term2, {"term1": term1, "term2": term2, "term1_sd": term1_sd,
+                           "eff_sd": term1_sd + term2,
+                           "range_frac": float((r / 2).mean()), "range_frac_min": float((r / 2).min())}
