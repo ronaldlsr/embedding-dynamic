@@ -1,4 +1,4 @@
-"""Figure 9: ordering across true noise levels under maps (trend_check.csv) and under a trained encoder (encoder_check.csv)."""
+"""Figure 10: ordering across true noise levels under maps (trend_check.csv) and under a trained encoder (encoder_check.csv)."""
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -31,5 +31,5 @@ a = ax[1, 1]; sub = ec[ec.lift == "PNUI2"]; names = ["PC1"]+[f"AE{k}" for k in r
 for D in Ds:
     a.plot(range(len(names)), [sub[(sub.model == m) & (sub.D == D)].t2.median() for m in names], "o", color=c3[D], label=f"D = {D}  (exact {sub[sub.D == D].t2_exact.iloc[0]:.1f})")
 a.set(xticks=range(len(names)), xticklabels=["PC1"]+[f"init {k}" for k in range(5)], yscale="log", ylabel="Implied timescale t$_2$ (lag 2.4)", title="D  Strong nuisance: timescale by readout"); a.set_ylim(0.4, 150); a.legend(fontsize=7.5, ncol=1, loc="upper center")
-fig.suptitle("Figure 9 | Trend across true noise levels under maps and under a trained encoder", fontsize=12); fig.tight_layout(rect=(0, 0, 1, .97))
-fig.savefig(HERE/"fig9_trend_encoder.png", dpi=150)
+fig.suptitle("Figure 10 | Trend across true noise levels under maps and under a trained encoder", fontsize=12); fig.tight_layout(rect=(0, 0, 1, .97))
+fig.savefig(HERE/"fig10_trend_encoder.png", dpi=150)
