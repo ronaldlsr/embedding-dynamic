@@ -1,0 +1,306 @@
+record,dataset,subject,night,age,sex,condition,group
+SC4001,edfx_sc,SC00,1,33,F,home,healthy
+SC4002,edfx_sc,SC00,2,33,F,home,healthy
+SC4011,edfx_sc,SC01,1,33,F,home,healthy
+SC4012,edfx_sc,SC01,2,33,F,home,healthy
+SC4021,edfx_sc,SC02,1,26,F,home,healthy
+SC4022,edfx_sc,SC02,2,26,F,home,healthy
+SC4031,edfx_sc,SC03,1,26,F,home,healthy
+SC4032,edfx_sc,SC03,2,26,F,home,healthy
+SC4041,edfx_sc,SC04,1,34,F,home,healthy
+SC4042,edfx_sc,SC04,2,34,F,home,healthy
+SC4051,edfx_sc,SC05,1,28,F,home,healthy
+SC4052,edfx_sc,SC05,2,28,F,home,healthy
+SC4061,edfx_sc,SC06,1,31,F,home,healthy
+SC4062,edfx_sc,SC06,2,31,F,home,healthy
+SC4071,edfx_sc,SC07,1,30,F,home,healthy
+SC4072,edfx_sc,SC07,2,30,F,home,healthy
+SC4081,edfx_sc,SC08,1,25,F,home,healthy
+SC4082,edfx_sc,SC08,2,25,F,home,healthy
+SC4091,edfx_sc,SC09,1,25,F,home,healthy
+SC4092,edfx_sc,SC09,2,25,F,home,healthy
+SC4101,edfx_sc,SC10,1,26,M,home,healthy
+SC4102,edfx_sc,SC10,2,26,M,home,healthy
+SC4111,edfx_sc,SC11,1,26,M,home,healthy
+SC4112,edfx_sc,SC11,2,26,M,home,healthy
+SC4121,edfx_sc,SC12,1,26,M,home,healthy
+SC4122,edfx_sc,SC12,2,26,M,home,healthy
+SC4131,edfx_sc,SC13,1,27,M,home,healthy
+SC4141,edfx_sc,SC14,1,27,M,home,healthy
+SC4142,edfx_sc,SC14,2,27,M,home,healthy
+SC4151,edfx_sc,SC15,1,31,M,home,healthy
+SC4152,edfx_sc,SC15,2,31,M,home,healthy
+SC4161,edfx_sc,SC16,1,32,M,home,healthy
+SC4162,edfx_sc,SC16,2,32,M,home,healthy
+SC4171,edfx_sc,SC17,1,31,M,home,healthy
+SC4172,edfx_sc,SC17,2,31,M,home,healthy
+SC4181,edfx_sc,SC18,1,28,M,home,healthy
+SC4182,edfx_sc,SC18,2,28,M,home,healthy
+SC4191,edfx_sc,SC19,1,28,M,home,healthy
+SC4192,edfx_sc,SC19,2,28,M,home,healthy
+SC4201,edfx_sc,SC20,1,51,F,home,healthy
+SC4202,edfx_sc,SC20,2,51,F,home,healthy
+SC4211,edfx_sc,SC21,1,51,F,home,healthy
+SC4212,edfx_sc,SC21,2,51,F,home,healthy
+SC4221,edfx_sc,SC22,1,56,F,home,healthy
+SC4222,edfx_sc,SC22,2,56,F,home,healthy
+SC4231,edfx_sc,SC23,1,50,F,home,healthy
+SC4232,edfx_sc,SC23,2,50,F,home,healthy
+SC4241,edfx_sc,SC24,1,54,F,home,healthy
+SC4242,edfx_sc,SC24,2,54,F,home,healthy
+SC4251,edfx_sc,SC25,1,56,F,home,healthy
+SC4252,edfx_sc,SC25,2,56,F,home,healthy
+SC4261,edfx_sc,SC26,1,51,F,home,healthy
+SC4262,edfx_sc,SC26,2,51,F,home,healthy
+SC4271,edfx_sc,SC27,1,54,F,home,healthy
+SC4272,edfx_sc,SC27,2,54,F,home,healthy
+SC4281,edfx_sc,SC28,1,56,F,home,healthy
+SC4282,edfx_sc,SC28,2,56,F,home,healthy
+SC4291,edfx_sc,SC29,1,51,F,home,healthy
+SC4292,edfx_sc,SC29,2,51,F,home,healthy
+SC4301,edfx_sc,SC30,1,50,M,home,healthy
+SC4302,edfx_sc,SC30,2,50,M,home,healthy
+SC4311,edfx_sc,SC31,1,54,M,home,healthy
+SC4312,edfx_sc,SC31,2,54,M,home,healthy
+SC4321,edfx_sc,SC32,1,57,M,home,healthy
+SC4322,edfx_sc,SC32,2,57,M,home,healthy
+SC4331,edfx_sc,SC33,1,60,M,home,healthy
+SC4332,edfx_sc,SC33,2,60,M,home,healthy
+SC4341,edfx_sc,SC34,1,54,M,home,healthy
+SC4342,edfx_sc,SC34,2,54,M,home,healthy
+SC4351,edfx_sc,SC35,1,57,M,home,healthy
+SC4352,edfx_sc,SC35,2,57,M,home,healthy
+SC4362,edfx_sc,SC36,2,51,M,home,healthy
+SC4371,edfx_sc,SC37,1,52,M,home,healthy
+SC4372,edfx_sc,SC37,2,52,M,home,healthy
+SC4381,edfx_sc,SC38,1,51,M,home,healthy
+SC4382,edfx_sc,SC38,2,51,M,home,healthy
+SC4401,edfx_sc,SC40,1,67,F,home,healthy
+SC4402,edfx_sc,SC40,2,67,F,home,healthy
+SC4411,edfx_sc,SC41,1,66,F,home,healthy
+SC4412,edfx_sc,SC41,2,66,F,home,healthy
+SC4421,edfx_sc,SC42,1,69,F,home,healthy
+SC4422,edfx_sc,SC42,2,69,F,home,healthy
+SC4431,edfx_sc,SC43,1,73,F,home,healthy
+SC4432,edfx_sc,SC43,2,73,F,home,healthy
+SC4441,edfx_sc,SC44,1,74,F,home,healthy
+SC4442,edfx_sc,SC44,2,74,F,home,healthy
+SC4451,edfx_sc,SC45,1,66,F,home,healthy
+SC4452,edfx_sc,SC45,2,66,F,home,healthy
+SC4461,edfx_sc,SC46,1,66,F,home,healthy
+SC4462,edfx_sc,SC46,2,66,F,home,healthy
+SC4471,edfx_sc,SC47,1,73,F,home,healthy
+SC4472,edfx_sc,SC47,2,73,F,home,healthy
+SC4481,edfx_sc,SC48,1,67,F,home,healthy
+SC4482,edfx_sc,SC48,2,67,F,home,healthy
+SC4491,edfx_sc,SC49,1,67,F,home,healthy
+SC4492,edfx_sc,SC49,2,67,F,home,healthy
+SC4501,edfx_sc,SC50,1,71,M,home,healthy
+SC4502,edfx_sc,SC50,2,71,M,home,healthy
+SC4511,edfx_sc,SC51,1,70,M,home,healthy
+SC4512,edfx_sc,SC51,2,70,M,home,healthy
+SC4522,edfx_sc,SC52,2,69,M,home,healthy
+SC4531,edfx_sc,SC53,1,67,M,home,healthy
+SC4532,edfx_sc,SC53,2,67,M,home,healthy
+SC4541,edfx_sc,SC54,1,73,M,home,healthy
+SC4542,edfx_sc,SC54,2,73,M,home,healthy
+SC4551,edfx_sc,SC55,1,71,M,home,healthy
+SC4552,edfx_sc,SC55,2,71,M,home,healthy
+SC4561,edfx_sc,SC56,1,72,M,home,healthy
+SC4562,edfx_sc,SC56,2,72,M,home,healthy
+SC4571,edfx_sc,SC57,1,66,M,home,healthy
+SC4572,edfx_sc,SC57,2,66,M,home,healthy
+SC4581,edfx_sc,SC58,1,67,M,home,healthy
+SC4582,edfx_sc,SC58,2,67,M,home,healthy
+SC4591,edfx_sc,SC59,1,67,M,home,healthy
+SC4592,edfx_sc,SC59,2,67,M,home,healthy
+SC4601,edfx_sc,SC60,1,89,F,home,healthy
+SC4602,edfx_sc,SC60,2,89,F,home,healthy
+SC4611,edfx_sc,SC61,1,101,F,home,healthy
+SC4612,edfx_sc,SC61,2,101,F,home,healthy
+SC4621,edfx_sc,SC62,1,95,F,home,healthy
+SC4622,edfx_sc,SC62,2,95,F,home,healthy
+SC4631,edfx_sc,SC63,1,91,F,home,healthy
+SC4632,edfx_sc,SC63,2,91,F,home,healthy
+SC4641,edfx_sc,SC64,1,85,F,home,healthy
+SC4642,edfx_sc,SC64,2,85,F,home,healthy
+SC4651,edfx_sc,SC65,1,88,F,home,healthy
+SC4652,edfx_sc,SC65,2,88,F,home,healthy
+SC4661,edfx_sc,SC66,1,88,F,home,healthy
+SC4662,edfx_sc,SC66,2,88,F,home,healthy
+SC4671,edfx_sc,SC67,1,87,F,home,healthy
+SC4672,edfx_sc,SC67,2,87,F,home,healthy
+SC4701,edfx_sc,SC70,1,89,M,home,healthy
+SC4702,edfx_sc,SC70,2,89,M,home,healthy
+SC4711,edfx_sc,SC71,1,88,M,home,healthy
+SC4712,edfx_sc,SC71,2,88,M,home,healthy
+SC4721,edfx_sc,SC72,1,88,M,home,healthy
+SC4722,edfx_sc,SC72,2,88,M,home,healthy
+SC4731,edfx_sc,SC73,1,97,M,home,healthy
+SC4732,edfx_sc,SC73,2,97,M,home,healthy
+SC4741,edfx_sc,SC74,1,92,M,home,healthy
+SC4742,edfx_sc,SC74,2,92,M,home,healthy
+SC4751,edfx_sc,SC75,1,96,M,home,healthy
+SC4752,edfx_sc,SC75,2,96,M,home,healthy
+SC4761,edfx_sc,SC76,1,90,M,home,healthy
+SC4762,edfx_sc,SC76,2,90,M,home,healthy
+SC4771,edfx_sc,SC77,1,85,M,home,healthy
+SC4772,edfx_sc,SC77,2,85,M,home,healthy
+SC4801,edfx_sc,SC80,1,54,F,home,healthy
+SC4802,edfx_sc,SC80,2,54,F,home,healthy
+SC4811,edfx_sc,SC81,1,57,F,home,healthy
+SC4812,edfx_sc,SC81,2,57,F,home,healthy
+SC4821,edfx_sc,SC82,1,56,F,home,healthy
+SC4822,edfx_sc,SC82,2,56,F,home,healthy
+ST7011,edfx_st,ST01,1,60,M,placebo,mild insomnia
+ST7012,edfx_st,ST01,2,60,M,temazepam,mild insomnia
+ST7022,edfx_st,ST02,2,35,F,placebo,mild insomnia
+ST7021,edfx_st,ST02,1,35,F,temazepam,mild insomnia
+ST7041,edfx_st,ST04,1,18,F,placebo,mild insomnia
+ST7042,edfx_st,ST04,2,18,F,temazepam,mild insomnia
+ST7052,edfx_st,ST05,2,32,F,placebo,mild insomnia
+ST7051,edfx_st,ST05,1,32,F,temazepam,mild insomnia
+ST7061,edfx_st,ST06,1,35,F,placebo,mild insomnia
+ST7062,edfx_st,ST06,2,35,F,temazepam,mild insomnia
+ST7071,edfx_st,ST07,1,51,F,placebo,mild insomnia
+ST7072,edfx_st,ST07,2,51,F,temazepam,mild insomnia
+ST7082,edfx_st,ST08,2,66,F,placebo,mild insomnia
+ST7081,edfx_st,ST08,1,66,F,temazepam,mild insomnia
+ST7092,edfx_st,ST09,2,47,M,placebo,mild insomnia
+ST7091,edfx_st,ST09,1,47,M,temazepam,mild insomnia
+ST7101,edfx_st,ST10,1,20,F,placebo,mild insomnia
+ST7102,edfx_st,ST10,2,20,F,temazepam,mild insomnia
+ST7112,edfx_st,ST11,2,21,F,placebo,mild insomnia
+ST7111,edfx_st,ST11,1,21,F,temazepam,mild insomnia
+ST7121,edfx_st,ST12,1,21,M,placebo,mild insomnia
+ST7122,edfx_st,ST12,2,21,M,temazepam,mild insomnia
+ST7132,edfx_st,ST13,2,22,M,placebo,mild insomnia
+ST7131,edfx_st,ST13,1,22,M,temazepam,mild insomnia
+ST7141,edfx_st,ST14,1,20,M,placebo,mild insomnia
+ST7142,edfx_st,ST14,2,20,M,temazepam,mild insomnia
+ST7151,edfx_st,ST15,1,66,F,placebo,mild insomnia
+ST7152,edfx_st,ST15,2,66,F,temazepam,mild insomnia
+ST7162,edfx_st,ST16,2,79,F,placebo,mild insomnia
+ST7161,edfx_st,ST16,1,79,F,temazepam,mild insomnia
+ST7171,edfx_st,ST17,1,48,F,placebo,mild insomnia
+ST7172,edfx_st,ST17,2,48,F,temazepam,mild insomnia
+ST7182,edfx_st,ST18,2,53,F,placebo,mild insomnia
+ST7181,edfx_st,ST18,1,53,F,temazepam,mild insomnia
+ST7192,edfx_st,ST19,2,28,F,placebo,mild insomnia
+ST7191,edfx_st,ST19,1,28,F,temazepam,mild insomnia
+ST7201,edfx_st,ST20,1,24,M,placebo,mild insomnia
+ST7202,edfx_st,ST20,2,24,M,temazepam,mild insomnia
+ST7212,edfx_st,ST21,2,34,F,placebo,mild insomnia
+ST7211,edfx_st,ST21,1,34,F,temazepam,mild insomnia
+ST7221,edfx_st,ST22,1,56,M,placebo,mild insomnia
+ST7222,edfx_st,ST22,2,56,M,temazepam,mild insomnia
+ST7241,edfx_st,ST24,1,48,F,placebo,mild insomnia
+ST7242,edfx_st,ST24,2,48,F,temazepam,mild insomnia
+brux1,cap,brux1,1,,,lab,brux
+brux2,cap,brux2,1,,,lab,brux
+ins1,cap,ins1,1,,,lab,ins
+ins2,cap,ins2,1,,,lab,ins
+ins3,cap,ins3,1,,,lab,ins
+ins4,cap,ins4,1,,,lab,ins
+ins5,cap,ins5,1,,,lab,ins
+ins6,cap,ins6,1,,,lab,ins
+ins7,cap,ins7,1,,,lab,ins
+ins8,cap,ins8,1,,,lab,ins
+ins9,cap,ins9,1,,,lab,ins
+n1,cap,n1,1,,,lab,no pathology
+n10,cap,n10,1,,,lab,no pathology
+n11,cap,n11,1,,,lab,no pathology
+n12,cap,n12,1,,,lab,no pathology
+n13,cap,n13,1,,,lab,no pathology
+n14,cap,n14,1,,,lab,no pathology
+n15,cap,n15,1,,,lab,no pathology
+n16,cap,n16,1,,,lab,no pathology
+n2,cap,n2,1,,,lab,no pathology
+n3,cap,n3,1,,,lab,no pathology
+n4,cap,n4,1,,,lab,no pathology
+n5,cap,n5,1,,,lab,no pathology
+n6,cap,n6,1,,,lab,no pathology
+n7,cap,n7,1,,,lab,no pathology
+n8,cap,n8,1,,,lab,no pathology
+n9,cap,n9,1,,,lab,no pathology
+narco1,cap,narco1,1,,,lab,narco
+narco2,cap,narco2,1,,,lab,narco
+narco3,cap,narco3,1,,,lab,narco
+narco4,cap,narco4,1,,,lab,narco
+narco5,cap,narco5,1,,,lab,narco
+nfle1,cap,nfle1,1,,,lab,nfle
+nfle10,cap,nfle10,1,,,lab,nfle
+nfle11,cap,nfle11,1,,,lab,nfle
+nfle12,cap,nfle12,1,,,lab,nfle
+nfle13,cap,nfle13,1,,,lab,nfle
+nfle14,cap,nfle14,1,,,lab,nfle
+nfle15,cap,nfle15,1,,,lab,nfle
+nfle16,cap,nfle16,1,,,lab,nfle
+nfle17,cap,nfle17,1,,,lab,nfle
+nfle18,cap,nfle18,1,,,lab,nfle
+nfle19,cap,nfle19,1,,,lab,nfle
+nfle2,cap,nfle2,1,,,lab,nfle
+nfle20,cap,nfle20,1,,,lab,nfle
+nfle21,cap,nfle21,1,,,lab,nfle
+nfle22,cap,nfle22,1,,,lab,nfle
+nfle23,cap,nfle23,1,,,lab,nfle
+nfle24,cap,nfle24,1,,,lab,nfle
+nfle25,cap,nfle25,1,,,lab,nfle
+nfle26,cap,nfle26,1,,,lab,nfle
+nfle27,cap,nfle27,1,,,lab,nfle
+nfle28,cap,nfle28,1,,,lab,nfle
+nfle29,cap,nfle29,1,,,lab,nfle
+nfle3,cap,nfle3,1,,,lab,nfle
+nfle30,cap,nfle30,1,,,lab,nfle
+nfle31,cap,nfle31,1,,,lab,nfle
+nfle32,cap,nfle32,1,,,lab,nfle
+nfle33,cap,nfle33,1,,,lab,nfle
+nfle34,cap,nfle34,1,,,lab,nfle
+nfle35,cap,nfle35,1,,,lab,nfle
+nfle36,cap,nfle36,1,,,lab,nfle
+nfle37,cap,nfle37,1,,,lab,nfle
+nfle38,cap,nfle38,1,,,lab,nfle
+nfle39,cap,nfle39,1,,,lab,nfle
+nfle4,cap,nfle4,1,,,lab,nfle
+nfle40,cap,nfle40,1,,,lab,nfle
+nfle5,cap,nfle5,1,,,lab,nfle
+nfle6,cap,nfle6,1,,,lab,nfle
+nfle7,cap,nfle7,1,,,lab,nfle
+nfle8,cap,nfle8,1,,,lab,nfle
+nfle9,cap,nfle9,1,,,lab,nfle
+plm1,cap,plm1,1,,,lab,plm
+plm10,cap,plm10,1,,,lab,plm
+plm2,cap,plm2,1,,,lab,plm
+plm3,cap,plm3,1,,,lab,plm
+plm4,cap,plm4,1,,,lab,plm
+plm5,cap,plm5,1,,,lab,plm
+plm6,cap,plm6,1,,,lab,plm
+plm7,cap,plm7,1,,,lab,plm
+plm8,cap,plm8,1,,,lab,plm
+plm9,cap,plm9,1,,,lab,plm
+rbd1,cap,rbd1,1,,,lab,rbd
+rbd10,cap,rbd10,1,,,lab,rbd
+rbd11,cap,rbd11,1,,,lab,rbd
+rbd12,cap,rbd12,1,,,lab,rbd
+rbd13,cap,rbd13,1,,,lab,rbd
+rbd14,cap,rbd14,1,,,lab,rbd
+rbd15,cap,rbd15,1,,,lab,rbd
+rbd16,cap,rbd16,1,,,lab,rbd
+rbd17,cap,rbd17,1,,,lab,rbd
+rbd18,cap,rbd18,1,,,lab,rbd
+rbd19,cap,rbd19,1,,,lab,rbd
+rbd2,cap,rbd2,1,,,lab,rbd
+rbd20,cap,rbd20,1,,,lab,rbd
+rbd21,cap,rbd21,1,,,lab,rbd
+rbd22,cap,rbd22,1,,,lab,rbd
+rbd3,cap,rbd3,1,,,lab,rbd
+rbd4,cap,rbd4,1,,,lab,rbd
+rbd5,cap,rbd5,1,,,lab,rbd
+rbd6,cap,rbd6,1,,,lab,rbd
+rbd7,cap,rbd7,1,,,lab,rbd
+rbd8,cap,rbd8,1,,,lab,rbd
+rbd9,cap,rbd9,1,,,lab,rbd
+sdb1,cap,sdb1,1,,,lab,sdb
+sdb2,cap,sdb2,1,,,lab,sdb
+sdb3,cap,sdb3,1,,,lab,sdb
+sdb4,cap,sdb4,1,,,lab,sdb
