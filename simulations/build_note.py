@@ -236,7 +236,7 @@ for k,l in VN:
     d2v=a.groupby(["init","D"]).d2.median()
     if len(b):
         cx=b.groupby("init").corr_x.median(); on=cx[cx>.5].index
-        nt=f"{len(on)} of {len(cx)} (corr {cx[on].min():.2f}–{cx[on].max():.2f})" if len(on) else f"0 of {len(cx)} (corr ≤ {cx.max():.2f})"
+        nt=f"{len(on)} of {len(cx)} (corr {cx[on].min():.2f}–{cx[on].max():.2f})" if len(on) else f"0 of {len(cx)} (corr at most {cx.max():.2f})"
         bt=rng3(b[b.init.isin(on)],"t2") if len(on) else "n/a"
     else: nt=bt="not run"
     rows.append([l,rng3(a,"bod"),rng3(a,"t2"),f"{d2v.min():+.2f} to {d2v.max():+.2f}",nt,bt])
