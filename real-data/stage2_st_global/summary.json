@@ -1,0 +1,26 @@
+{
+ "train": "st",
+ "n_records": 71,
+ "n_train_records": 44,
+ "pca16_var": 0.692,
+ "q_star": 8,
+ "delta_eff_by_q": {
+  "1": 0.3652,
+  "2": 0.2673,
+  "3": 0.0836,
+  "4": -0.3266,
+  "6": 0.2483,
+  "8": 1.1134,
+  "12": 0.9505,
+  "16": 0.0
+ },
+ "norm": "global",
+ "psi_seed_r": -0.093,
+ "psi_pc1_r": -0.736,
+ "spearman_dpi_dNAW": -0.087,
+ "closure_R2_median": {
+  "pc1": 0.952,
+  "psi": 0.311,
+  "psi_chunk": 0.373
+ }
+}

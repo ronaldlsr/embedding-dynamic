@@ -19,6 +19,12 @@ This folder rebuilds the front end of the pipeline in Liu et al. ([medRxiv 2026]
 5. `reduce.py`: shared PCA over all centre embeddings, 16 PCs per record, clock-artefact R² and PC1 variance by stage.
 6. `metadata.py`: `subjects.csv` with age, sex, temazepam/placebo condition and CAP diagnosis group.
 7. `pilot_telemetry.py`: first look at the 44 telemetry nights (PCA on these nights only), written to `pilot_telemetry.csv` and `pilot_telemetry.json`.
+8. `nis.py`: NIS+ training and EI on the 16-PC state, using the `nisplus` package (`pip install nisplus`). KDE weights use a 4,000-point reference subsample.
+9. `km_real.py`: per-night Kramers-Moyal fits with Liu et al.'s bins and thresholds, plus jumps, potentials, density closure and NAW.
+10. `run_stage2.py`: PCA16, NIS+ q-scan, 1-D psi, KM on psi, PC1 and chunk psi at lags 1, 2, 4 and 6, and temazepam-placebo tests. `TRAIN` selects the ruler cohort (st, cap, sc, all) and `NORM` the PC scaling (global or pc).
+11. `nis_identifiability.py`: cross-seed stability of the q = 1 coordinate under the two scalings.
+
+Stage 2 pilot results are in `STAGE2_PILOT.md`.
 
 ## First look: 44 telemetry nights
 
@@ -45,5 +51,6 @@ Speed on 2 CPU cores: about 2 min per night per worker, about 5–6 h for all 30
 - Window placement. Liu et al. describe each token as encoded "alongside its preceding 5 min receptive context" and also keep "only the centre token" of a sliding window. We use the centre-token reading (tokens t-30 to t+29) and leave the causal version as a variant.
 - Channel mapping and the Sleep-EDFx crop are ours. The SC airflow and chin EMG are 1-Hz envelopes, not raw signals, so those modalities are out of distribution for SleepFM.
 - PCA is fitted once across all three datasets; Liu et al. fit it on their primary hospital cohort.
+- NIS+ settings (architecture, PC scaling, epochs) are not given by Liu et al. We use the `nisplus` defaults and a common PC scale, because per-PC z-scoring made the 1-D coordinate unstable across seeds.
 
 SleepFM-Clinical code and weights are under CC BY-NC 4.0 and are fetched by `setup.sh`, not redistributed here.
