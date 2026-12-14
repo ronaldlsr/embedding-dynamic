@@ -317,7 +317,7 @@ Effort is in working days for one experienced person and is an **estimate, not a
 
 #### T18. Analysis plan lock
 
-- **Status:** written, not locked in the sense of this task. `physiology/results/gate1/analysis_plan.md` with `analysis_plan.sha256.json` (file hashes taken before the rehearsal ran). A commit hash and the registration (Q17) need the investigator.
+- **Status:** written, hashed and committed. `physiology/results/gate1/analysis_plan.md` with `analysis_plan.sha256.json` (file hashes taken before the rehearsal ran); commit `a642d68`, pushed on 14 December 2026. The external registration (Q17) is still open.
 - **Depends on:** T17, Q8.
 - **Outputs:** `analysis_plan_locked.md` with the SESOI, thresholds, model definitions, robustness list and the commit hash of the code; optional external registration (Q17).
 - **Acceptance:** investigator sign-off. Gate 1 closed.

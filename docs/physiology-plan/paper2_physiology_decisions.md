@@ -113,3 +113,10 @@ Before the lock, `targets.py`, `secondary_targets.py` and `detect.py` were given
 
 
 Note on the hashes: `detector_spec.md` (its status line) and this record (the entries from 06:47 on) were edited after `analysis_plan.sha256.json` was written, so their hashes there are of the earlier versions. The code and `analysis_plan.md` are unchanged since.
+
+### 14 December 2026, 06:57 UTC. Committed
+
+On the investigator's instruction ("Lets push and commit") the work was committed as `a642d68de299ea5202c39673823704cd30c49f5f` and pushed to `origin/main`. That commit holds the analysis plan, the detector lock, the code they hash, and the development results, so it is the commit hash that task T18 asks for. A clean checkout of it passes its 118 tests.
+
+Not in the commit: the three files that were already modified in the working tree before this work began (`scripts/inspect_sleep_edf.py`, `src/data/sleep_edf.py`, `tests/test_sleep_edf_inspection.py`). Nothing here depends on them. External registration (Q17) has not been done.
+
