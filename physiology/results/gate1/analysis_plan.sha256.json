@@ -1,0 +1,27 @@
+{
+ "written_utc": "2026-12-14T06:47:44+00:00",
+ "note": "written after the detector lock and before the development rehearsal was run",
+ "git_head": "829bbb5 (none of these files is committed)",
+ "sha256": {
+  "physiology/rehearse_dev.py": "80798dd6addd4b75fceb01ec1c500ac37381227feab475b2f1cdcecbd36d1435",
+  "physiology/analysis.py": "df9995746fd7edb7efac1533a918d316198ddd95f2e7a4c5976dc22ec997190d",
+  "physiology/targets.py": "d1bef9e9adfc0e4212ab93d780d5048fad76061ea1f149e2448c2131650beccc",
+  "physiology/common.py": "a3ccbb0c5e74ac80b7bccbeaf88b84307d1d45ff12d752bee5030911be44db22",
+  "physiology/lock_detector.py": "9059742623d4b9436de5745a00cb7a2c8cb12d171c412fc43e42664992c281b3",
+  "physiology/branch_a_tables.py": "e00f8cdf31d28db911b19264c50cdd6306e80d3b9393c4d7e7092a8405f36948",
+  "physiology/embed_local.py": "d856ef64c1f31391a92b35358c6e8e164af43064ef45f2186e3ede3fb4ce63d3",
+  "physiology/channel_map.json": "cf73f0a694cdc9c0370e5418d8b5ea070e978cf3353d221537f415183fc8018e",
+  "physiology/rulers/cap_nightcentred.json": "d399d6ad9192912f254e12f4231be8304faa94c13e59eaab4c646ce77c510e75",
+  "physiology/rulers/cap_uncentred.json": "aaeae2549530dc739e7ed6a5096528fb82bafe853f11e83ec246e899c8ce37be",
+  "src/stats/models.py": "9f32ea4b3ba5f3f8a8ac67d12fa872a83878020328f9125b686baa4c942a8a3e",
+  "src/stats/inference.py": "af875a836bb6ba357a1b8a4bdfa01cac06bc30d210675e8056279b247edb6808",
+  "src/stats/nulls.py": "3d25162634aa02f1b032d9e60e7805256effaf0f7e34d19835258ae126b22f0b",
+  "src/learned/epochs.py": "86762474c8a34b69284197d678b2620f97d699d64862ade4a0d0c6519ede5100",
+  "src/learned/ruler.py": "cb0eac4d74b1360101ee0ff288a29648e443967039625134501d48590eae512c",
+  "src/learned/support.py": "da5fcd06deae4b9d9b135168308cb7425d9682c6d7c784221a40084fe2f70d72",
+  "physiology/results/gate1/analysis_plan.md": "d4ce9ca9f89c4b04925862a9af9a9deb4378d8dcd211b51a4495347d971c4c05",
+  "physiology/results/gate1/detector_spec.md": "02e6bbccfb402f0e1983ed96e5818c232b01190a20ace39a4f6ce9d33c171cdc",
+  "physiology/results/gate1/detector_spec.lock.json": "0c30fb377643bf367cbce1202a02c1d087ad44d8acd2851cc4c2094e8037018d",
+  "docs/physiology-plan/paper2_physiology_decisions.md": "9a2df14a3e3c30767751313d18cade18313ee58cb9fbe8090b9933354dd60a9b"
+ }
+}

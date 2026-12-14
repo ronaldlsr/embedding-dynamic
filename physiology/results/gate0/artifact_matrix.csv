@@ -1,0 +1,7 @@
+participant,matrix_epochs,matrix_channels,stage_vector_epochs,staging_epochs,code_by_label,one_code_per_label,L_N1_N2_N3_codes_as_expected,code_of_W,code_of_R,clean_fraction_L,clean_fraction_W,clean_fraction_N1,clean_fraction_N2,clean_fraction_N3,clean_fraction_R,L_epochs_all_marked_zero,scored_epochs_all_channels_zero,sleep_epochs,sleep_epochs_with_a_flagged_channel,columns_below_97pct_clean_sleep_epochs,min_column_clean_fraction_sleep,N2_epochs_all_channels_clean,N3_epochs_all_channels_clean
+EPCTL14,773,83,774,774,L=-4 N1=-1 N2=-2 N3=-3 R=0 W=1,True,True,1,0,0.0,0.9973,0.997,0.9991,0.9998,0.9987,True,0,648,0.0679,,0.9784,0.9394,0.9846
+EPCTL03,843,83,843,843,L=-4 N1=-1 N2=-2 N3=-3 R=0 W=1,True,True,1,0,0.0,0.9959,0.9973,0.996,0.9952,0.9962,True,0,705,0.3234,64 79,0.7887,0.6721,0.6087
+EPCTL10,950,83,951,951,L=-4 N1=-1 N2=-2 N3=-3 R=1 W=0,True,True,0,1,0.0,0.999,0.9984,0.9996,0.9997,0.9994,True,0,630,0.0476,,0.9889,0.9668,0.9721
+EPCTL21,859,83,859,859,L=-4 N1=-1 N2=-2 N3=-3 R=0 W=1,True,True,1,0,0.0,0.9954,0.998,0.9983,1.0,0.9993,True,0,741,0.0931,11,0.9163,0.8587,1.0
+EPCTL27,913,83,914,914,L=-4 N1=-1 N2=-2 N3=-3 R=0 W=1,True,True,1,0,0.0,0.9983,0.9996,0.9999,0.9999,0.9996,True,0,631,0.0158,,0.9937,0.9958,0.9927
+EPCTL09,945,83,946,946,L=-4 N1=-1 N2=-2 N3=-3 R=0 W=1,True,True,1,0,0.0,0.9934,0.9974,0.9983,0.9998,0.9996,True,0,751,0.1119,67,0.9201,0.8623,0.9806

@@ -1,0 +1,604 @@
+{
+ "written_utc": "2026-12-14T06:15:39+00:00",
+ "decisions": "docs/physiology-plan/paper2_physiology_decisions.md",
+ "branch_a": {
+  "primary": {
+   "variant": "p_raw",
+   "notch_60hz": false,
+   "BAS": [
+    [
+     "F3",
+     "P10"
+    ],
+    [
+     "F4",
+     "P9"
+    ],
+    [
+     "C3",
+     "P10"
+    ],
+    [
+     "C4",
+     "P9"
+    ],
+    [
+     "O1",
+     "P10"
+    ],
+    [
+     "O2",
+     "P9"
+    ],
+    [
+     "EOG1",
+     "P10"
+    ],
+    [
+     "EOG2",
+     "P10"
+    ]
+   ]
+  },
+  "robustness": {
+   "variant": "tp_notch",
+   "notch_60hz": true,
+   "BAS": [
+    [
+     "F3",
+     "TP10"
+    ],
+    [
+     "F4",
+     "TP9"
+    ],
+    [
+     "C3",
+     "TP10"
+    ],
+    [
+     "C4",
+     "TP9"
+    ],
+    [
+     "O1",
+     "TP10"
+    ],
+    [
+     "O2",
+     "TP9"
+    ],
+    [
+     "EOG1",
+     "TP10"
+    ],
+    [
+     "EOG2",
+     "TP10"
+    ]
+   ]
+  },
+  "RESP": [],
+  "EKG": [
+   [
+    "ECG1",
+    "ECG2"
+   ]
+  ],
+  "EMG": [
+   [
+    "ChEMG1",
+    "ChEMG2"
+   ],
+   [
+    "LLEG+",
+    "LLEG-"
+   ],
+   [
+    "RLEG+",
+    "RLEG-"
+   ]
+  ],
+  "preprocessing": "real-data/prepare.py::resample, unchanged",
+  "ruler_primary": "physiology/rulers/cap_nightcentred.json",
+  "ruler_secondary": "physiology/rulers/cap_uncentred.json"
+ },
+ "branch_b": {
+  "reference": [
+   "TP9",
+   "TP10"
+  ],
+  "reference_alternative": "average of eligible electrodes",
+  "positions_file": "Co-registered average positions.pos",
+  "positions_sha256": "b5bbc85ef1e840e0ca703c62c22a1000dd3252f32210e251b8d0e81123fa1bd2",
+  "weights_rule": "spherical Voronoi cell area on a fitted sphere, clipped at 2.0 x median, sum 1",
+  "electrodes": [
+   {
+    "name": "Fp1",
+    "weight": 0.005607,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "Fp2",
+    "weight": 0.005504,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "F3",
+    "weight": 0.008549,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F4",
+    "weight": 0.008022,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "C3",
+    "weight": 0.011065,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "C4",
+    "weight": 0.011152,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "P3",
+    "weight": 0.007129,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "P4",
+    "weight": 0.007189,
+    "half": 1,
+    "region": "parietal"
+   },
+   {
+    "name": "O1",
+    "weight": 0.014099,
+    "half": 0,
+    "region": "occipital"
+   },
+   {
+    "name": "O2",
+    "weight": 0.018832,
+    "half": 1,
+    "region": "occipital"
+   },
+   {
+    "name": "F7",
+    "weight": 0.008505,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F8",
+    "weight": 0.009436,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "T3",
+    "weight": 0.015194,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "T4",
+    "weight": 0.015661,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "T5",
+    "weight": 0.009385,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "T6",
+    "weight": 0.008687,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "Fz",
+    "weight": 0.010068,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "Cz",
+    "weight": 0.011471,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "Pz",
+    "weight": 0.009389,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "SO1",
+    "weight": 0.02166,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "SO2",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F9",
+    "weight": 0.012689,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "F10",
+    "weight": 0.014849,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "Zy1",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "Zy2",
+    "weight": 0.02166,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "T9",
+    "weight": 0.017368,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "T10",
+    "weight": 0.018969,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "P9",
+    "weight": 0.019741,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "P10",
+    "weight": 0.015238,
+    "half": 1,
+    "region": "parietal"
+   },
+   {
+    "name": "AF7",
+    "weight": 0.013933,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "AF3",
+    "weight": 0.010526,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "F11",
+    "weight": 0.02166,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "F5",
+    "weight": 0.011596,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F1",
+    "weight": 0.01064,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "FT11",
+    "weight": 0.009255,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "FT9",
+    "weight": 0.008794,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "FT7",
+    "weight": 0.01083,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "FC5",
+    "weight": 0.010837,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "FC3",
+    "weight": 0.011324,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "FC1",
+    "weight": 0.010076,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "FCz",
+    "weight": 0.010778,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "C5",
+    "weight": 0.010057,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "C1",
+    "weight": 0.011383,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "TP11",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "TP7",
+    "weight": 0.018405,
+    "half": 1,
+    "region": "temporal"
+   },
+   {
+    "name": "CP5",
+    "weight": 0.011405,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "CP3",
+    "weight": 0.009914,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "CP1",
+    "weight": 0.010885,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "P11",
+    "weight": 0.02166,
+    "half": 1,
+    "region": "parietal"
+   },
+   {
+    "name": "P5",
+    "weight": 0.009253,
+    "half": 1,
+    "region": "parietal"
+   },
+   {
+    "name": "P1",
+    "weight": 0.00987,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "PO7",
+    "weight": 0.011501,
+    "half": 1,
+    "region": "occipital"
+   },
+   {
+    "name": "PO3",
+    "weight": 0.010068,
+    "half": 1,
+    "region": "occipital"
+   },
+   {
+    "name": "POz",
+    "weight": 0.012484,
+    "half": 1,
+    "region": "occipital"
+   },
+   {
+    "name": "Oz",
+    "weight": 0.015893,
+    "half": 0,
+    "region": "occipital"
+   },
+   {
+    "name": "Fpz",
+    "weight": 0.008999,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "AFz",
+    "weight": 0.011437,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "AF4",
+    "weight": 0.011302,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "AF8",
+    "weight": 0.012725,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F2",
+    "weight": 0.008079,
+    "half": 1,
+    "region": "frontal"
+   },
+   {
+    "name": "F6",
+    "weight": 0.009683,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "F12",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "frontal"
+   },
+   {
+    "name": "FC2",
+    "weight": 0.010027,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "FC4",
+    "weight": 0.008949,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "FC6",
+    "weight": 0.009648,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "FT8",
+    "weight": 0.010588,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "FT10",
+    "weight": 0.006937,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "FT12",
+    "weight": 0.005759,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "C6",
+    "weight": 0.011063,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "C2",
+    "weight": 0.010324,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "CPz",
+    "weight": 0.010015,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "CP2",
+    "weight": 0.009628,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "CP4",
+    "weight": 0.010219,
+    "half": 0,
+    "region": "central"
+   },
+   {
+    "name": "CP6",
+    "weight": 0.010572,
+    "half": 1,
+    "region": "central"
+   },
+   {
+    "name": "TP8",
+    "weight": 0.016304,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "TP12",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "temporal"
+   },
+   {
+    "name": "P2",
+    "weight": 0.008773,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "P6",
+    "weight": 0.008351,
+    "half": 1,
+    "region": "parietal"
+   },
+   {
+    "name": "P12",
+    "weight": 0.02166,
+    "half": 0,
+    "region": "parietal"
+   },
+   {
+    "name": "PO4",
+    "weight": 0.010981,
+    "half": 0,
+    "region": "occipital"
+   },
+   {
+    "name": "PO8",
+    "weight": 0.009528,
+    "half": 0,
+    "region": "occipital"
+   }
+  ]
+ }
+}

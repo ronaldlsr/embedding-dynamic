@@ -1,0 +1,35 @@
+{
+ "name": "cap_nightcentred",
+ "ruler_dir": "real-data/stage2_cap_global_v3_nightcentred",
+ "nis_weights": "nis_q1_seed2.pt",
+ "nis_seed": 2,
+ "nis_hidden_dim": 64,
+ "night_centred": true,
+ "sign": {
+  "psi": -1.0,
+  "pc1": 1.0
+ },
+ "sign_source": "level2/readouts.py REAL_SIGN; checked by physiology/regress_telemetry.py",
+ "pooled_readout_mean_sd_rounded": {
+  "psi": [
+   -0.2312,
+   0.4214
+  ],
+  "pc1": [
+   -0.0,
+   1.0
+  ],
+  "psi_chunk": [
+   -0.2327,
+   0.4248
+  ]
+ },
+ "pooled_source": "real-data/stage2_cap_global_v3_nightcentred/summary.json, four decimals",
+ "fitted_on": "65 CAP nights (real-data/README.md)",
+ "sha256": {
+  "ruler.npz": "9b1424bca74b6a7624101ba451f9c72146fc523ea0e7a381dd210b16f1f79977",
+  "nis_q1_seed2.pt": "7ee04e6adfb830594c69f3df672638b774c05fdf348beadb63ae02cc6a8a6b4f",
+  "summary.json": "fb57946209a090e46be709b95a86b266dc733fc60937831b839b4b3b5b4211e4",
+  "sleepfm_model_base_best.pt": "ffc9fc10233ebc4d0aae71abce87070db51b8bac6e4b16a5c1b4401a5f73f799"
+ }
+}

@@ -5,9 +5,15 @@ description = "Reproducibility of sleep dynamics derived from learned representa
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "einops>=0.8.2",
+    "h5py>=3.16.0",
+    "loguru>=0.8.0",
     "matplotlib>=3.11.2",
     "mne>=1.13.2",
+    "nisplus>=0.1.0",
     "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "torch>=2.15.0",
 ]
 
 [tool.uv]

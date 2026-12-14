@@ -1,0 +1,80 @@
+{
+ "written_utc": "2026-12-14T06:47:36+00:00",
+ "decision": "docs/physiology-plan/paper2_physiology_decisions.md, entries of 14 December 2026",
+ "specification": "physiology/results/gate1/detector_spec.md",
+ "reference": "tp",
+ "primary_target": "ap_power_s in targets.csv",
+ "secondary_targets": [
+  "density_s",
+  "q_w"
+ ],
+ "sample_rate_hz": 100.0,
+ "lowpass_hz": 30.0,
+ "detector": {
+  "band": [
+   0.5,
+   4.0
+  ],
+  "filter_order": 2,
+  "min_duration": 0.3,
+  "max_duration": 1.0,
+  "neg_peak": -80.0,
+  "p2p": 140.0,
+  "span": 0.4
+ },
+ "candidate_detector": {
+  "band": [
+   0.5,
+   4.0
+  ],
+  "filter_order": 2,
+  "min_duration": 0.25,
+  "max_duration": 1.0,
+  "neg_peak": -30.0,
+  "p2p": 50.0,
+  "span": 0.4
+ },
+ "artifact_rule": {
+  "max_peak": 500.0,
+  "max_step": 100.0,
+  "min_sd": 0.5,
+  "fast_mad": 5.0,
+  "bad_channel_share": 0.2
+ },
+ "min_valid_weight": 0.8,
+ "min_members": 1,
+ "half_window_epochs": 5,
+ "code_sha256": {
+  "src/physiology/spectral.py": "bf43d1fd2b7037bc953b9bb7d5ba6563a23c65aecc7ca9b4fc9a9b2b3d1b5d34",
+  "src/physiology/slow_waves.py": "10fd73f1756dfc4c85fda445abed1426f0316c8986b9f9b2ce783613b552f0c9",
+  "src/physiology/events.py": "8271a7c3f01919d4b83c5664ba31f78d4e7a317fdd72c22487b84cdce50156fc",
+  "src/physiology/weights.py": "dfd2f614b6ea36f66aeb5c50546181e57b04fe1b4576cedb1fe19fb452940a48",
+  "src/physiology/reference.py": "0522e6d20a24649dfde360563fa6921889d962aba5a2180b1d1619071f0ddcf0",
+  "src/physiology/artifacts.py": "22f05be671247ea65ea7a6de67e6de8e759dc962d13be9c29ddb0798e92bb94c",
+  "src/physiology/reliability.py": "0d3db4ae134a5616aa52a01b51ddd0308702e3a8e49918c988c832216bbacd3e",
+  "src/data/anphy.py": "02576bf1a659c8adbaf0ad273f2ef20b6c2248567a6767d2c6e24ba546a23da6",
+  "src/data/edf_segments.py": "094951741788de05ff85719e8e3b81b3068f81a6ef38b945e36c6c466411bc1e",
+  "physiology/channel_map.json": "cf73f0a694cdc9c0370e5418d8b5ea070e978cf3353d221537f415183fc8018e",
+  "physiology/detect.py": "4f33dd4e5d5abb5f6c1244e616d0fdbcb181dd457f260248c655b88d966b0032",
+  "physiology/build_table.py": "df579829e6ae1e0bb91cb229ff6e693ea30555219508cf29d04da540792b5443",
+  "physiology/secondary_targets.py": "a037b0586ab3c4aeb46a00ed1d1734fc0b597b54b35c5bb312b86019567a1451",
+  "physiology/targets.py": "d1bef9e9adfc0e4212ab93d780d5048fad76061ea1f149e2448c2131650beccc",
+  "physiology/analysis.py": "df9995746fd7edb7efac1533a918d316198ddd95f2e7a4c5976dc22ec997190d"
+ },
+ "epoch_table_sha256": {
+  "EPCTL14": "8a0f5f0a9a4fa2a04edf2cb408da43982725b222c00160fe0f401ba6d003c9ac",
+  "EPCTL03": "4063c572bc58f8dea1403253abcbc9e8b6de054594cd7e822b1483518a4da2da",
+  "EPCTL10": "6bb1dc13bb127c2b8bc287005242fd5b4596b1a4804fa06c8c23cc21f2e8048a",
+  "EPCTL21": "0f44d52a61e67dc4f45dcc93abc92c1aaacd7a6fe35f224386141ad31df0a881",
+  "EPCTL27": "4f28314180029bd7cf36550e71aea2fc840873fa578f3cc03e71fbd6c54d4bd9",
+  "EPCTL09": "f78a452939c267897bbd23c90b21ba626fd9568c7df517bdcfa79920ec19490c"
+ },
+ "targets_sha256": {
+  "EPCTL14": "9c85169c42b05f558343431b69ced837e62716b23a9eb26e258a11815464d2b9",
+  "EPCTL03": "2a75c5b7df527edba3fb8524307d2ab28119cba76f6ad226240e44e01bb9407f",
+  "EPCTL10": "336fc9c4729247bf8ad6fa87141a6cf28386846f8afa04d6a53eff25d4d589a0",
+  "EPCTL21": "c0e22d0df7c6f7bb741798afa10d74e108528190b228ff76937c5487111c61de",
+  "EPCTL27": "b766d9b702ee6bd7ed912e387f723b3a56193631a4a9da5c1baeaf0aeb24d09c",
+  "EPCTL09": "2fed273a14e137c5fe6293a47b8b0b0aa86e8a8ec514834d5b546f07695c84b8"
+ }
+}
